@@ -1,0 +1,45 @@
+OnlineCarDealer - what changed
+==============================
+
+These are the fixes from the design review of the live site. Everything below
+was checked in a real browser at desktop (1440px), tablet (768px) and phone
+(390px) widths, on the Cars, Favorites, Compare, Details and Home pages.
+
+1. Cars page: cards in a row are the same height and the buttons line up
+   Files: cars.js, style.css
+   The price used to wrap onto a second line on the Mercedes card ("EGP" on one
+   line, the number under it), which pushed that card's button lower than the
+   buttons beside it. The price now sits on its own row and is never allowed to
+   wrap, and each card is a flex column with the button row pinned to the bottom.
+
+2. A two-line car name no longer pushes the button down
+   Files: cars.js, style.css
+   The car name is limited to two lines and always reserves the height of two
+   lines, so a short name and a long name produce the same card height.
+
+3. Card images share one crop
+   Files: style.css, compare.js, responsive.css
+   Every card image now uses the same 16:10 box with object-fit: cover, instead
+   of a fixed pixel height that differed between desktop, mobile and the Compare
+   page.
+
+4. Photos are stored inside the project instead of loaded from Unsplash
+   Files: cars.js, index.html, about.html, images/cars/*.jpg, images/people/*.jpg
+   All 26 photos were downloaded into images/ and every reference now points at
+   the local copy. A change or a rate limit at Unsplash can no longer leave the
+   cards with broken images.
+
+5. Two photos were already broken on the live site
+   The Mustang GT card photo and one KIA EV6 gallery photo return "404 Not
+   Found" from Unsplash, so those two images were blank on the live site. The
+   Mustang card now uses a Mustang photo from the same set, and the EV6 gallery
+   slot uses another car photo from the set.
+
+6. README
+   File: README.md
+   Added a short note on where the images live and where they came from.
+
+What was left alone
+- The English placeholders in the booking form ("John Doe", "you@example.com"):
+  the rest of the site is in English, so they stay as they are.
+- No copy, colours or other page layouts were changed.
